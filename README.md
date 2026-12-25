@@ -2,7 +2,7 @@
 
 Creado por [Gato Rojo Lab](https://gatorojolab.com).
 
-Recap tipo Spotify Wrapped de tu trabajo Git del año: commits, líneas, autores, días pico, rachas, archivos mimados, lenguajes y premios. Funciona en la terminal, como HTML autocontenido o como JSON.
+Recap de tu trabajo local Git del año: commits, líneas, autores, días pico, rachas, archivos mimados, lenguajes y premios. Funciona en la terminal, como HTML autocontenido o como JSON.
 
 Sin dependencias de runtime: solo Node.js 20+, TypeScript en desarrollo y `git`. No hace llamadas de red: lee únicamente el historial local de los repos que le indiques.
 
