@@ -1,0 +1,37 @@
+{
+  "name": "miau-local-year",
+  "version": "0.1.0",
+  "description": "Recap tipo Spotify Wrapped de tu trabajo Git del año, en terminal y web. Creado por Gato Rojo Lab.",
+  "author": "Gato Rojo Lab (https://gatorojolab.com)",
+  "license": "MIT",
+  "homepage": "https://gatorojolab.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ariel-GonzAguer/miau-local-year.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "bin": {
+    "miau-local-year": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "prepare": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "test": "tsc -p tsconfig.json && tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

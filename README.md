@@ -4,42 +4,43 @@ Creado por [Gato Rojo Lab](https://gatorojolab.com).
 
 Recap tipo Spotify Wrapped de tu trabajo Git del año: commits, líneas, autores, días pico, rachas, archivos mimados, lenguajes y premios. Funciona en la terminal, como HTML autocontenido o como JSON.
 
-Sin dependencias externas, solo Python 3.10+ y `git`. No hace llamadas de red: lee únicamente el historial local de los repos que le indiques.
+Sin dependencias de runtime: solo Node.js 20+, TypeScript en desarrollo y `git`. No hace llamadas de red: lee únicamente el historial local de los repos que le indiques.
 
 ## Uso rápido
 
 ```bash
-python miau_local_year.py ~/repos
+git clone https://github.com/Ariel-GonzAguer/miau-local-year.git
+cd miau-local-year
+pnpm install
+pnpm dev -- ~/repos
 ```
 
 Acepta repos individuales o directorios que contengan repos como hijos directos. Si no pasás rutas, escanea el directorio actual y sus subdirectorios inmediatos.
 
 ```bash
-python miau_local_year.py                        # año actual, desde el directorio actual
-python miau_local_year.py ~/proyectos ~/otro-repo --year 2026
-python miau_local_year.py . --json               # informe completo como JSON
-python miau_local_year.py . --html wrapped.html  # página HTML autocontenida
-python miau_local_year.py . --serve --port 8765  # http://127.0.0.1:8765
-python miau_local_year.py . --no-color           # terminal sin ANSI
+pnpm dev --                                   # año actual, desde el directorio actual
+pnpm dev -- ~/proyectos ~/otro-repo --year 2026
+pnpm dev -- . --json                          # informe completo como JSON
+pnpm dev -- . --html wrapped.html             # página HTML autocontenida
+pnpm dev -- . --serve --port 8765             # http://127.0.0.1:8765
+pnpm dev -- . --no-color                      # terminal sin ANSI
 ```
 
 En terminal usa colores automáticamente si la salida es una TTY; respeta `NO_COLOR`.
 
 ### Instalar como comando
 
-Con `pipx` o `pip` desde un clon del repo:
-
 ```bash
-pipx install .
-# o
-pip install .
+pnpm install
+pnpm build
+pnpm link --global
 miau-local-year ~/repos
 ```
 
-También podés ejecutarlo directo, sin instalar nada:
+También podés ejecutar el build directo con Node:
 
 ```bash
-./miau_local_year.py ~/repos
+node dist/cli.js ~/repos
 ```
 
 ## Qué mide
@@ -50,7 +51,7 @@ También podés ejecutarlo directo, sin instalar nada:
 - Tipos de commit convencionales (`feat`, `fix`, `docs`, `refactor`, …).
 - Premios: repo estrella, día épico, hora pico, archivo mimado, lenguaje estrella, primer y último commit del año, entre otros.
 
-El filtro de año se hace por fecha local de cada commit y se refina en Python, así que no se cuelan commits de diciembre del año anterior ni del siguiente.
+El filtro de año se hace por fecha local de cada commit y se refina en TypeScript, así que no se cuelan commits de diciembre del año anterior ni del siguiente.
 
 ## Salidas
 
@@ -72,12 +73,12 @@ El HTML es responsive, se ve bien en móvil y se puede imprimir o compartir como
 ## Desarrollo
 
 ```bash
-python -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-.venv/bin/python -m pytest
+pnpm install
+pnpm build
+pnpm test
 ```
 
-Los tests crean repos temporales con `git init` y fechas fijas; no dependen de tu historial.
+El código fuente vive en `src/` (TypeScript estricto, ESM) y se compila a `dist/`. Los tests usan `node:test` con `tsx` y crean repos temporales con `git init` y fechas fijas; no dependen de tu historial.
 
 ## Créditos
 
