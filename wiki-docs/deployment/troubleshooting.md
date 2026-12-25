@@ -148,6 +148,51 @@ Errores y límites documentados a partir de los mensajes reales del código y de
 
 **Referencias**: `pnpm-workspace.yaml`, `package.json`.
 
+### El gato no suena al tocarlo
+
+**Síntoma**: el gato se detiene, mira al frente y muestra la burbuja «miau», pero no se oye audio.
+
+**Causa**: el navegador rechazó `audio.play()` (política de autoplay o salida de audio no disponible) o el dispositivo está silenciado; el script ignora el rechazo a propósito para no romper la interacción.
+
+**Solución**:
+1. Verificar el volumen del sistema y que la pestaña no esté silenciada.
+2. Hacer click o tocar directamente sobre el gato (es un gesto de usuario; no hay reproducción automática).
+3. Confirmar que el HTML generado contiene `data:audio/ogg;base64` (el audio va embebido).
+4. Probar en un navegador con soporte OGG Vorbis.
+
+**Verificación**: la consola del navegador no muestra errores y el maullido suena al tocar al gato.
+
+**Referencias**: `src/cat-front.ts` (`CAT_SCRIPT`), `src/cat-sound.ts`, `src/html.ts`.
+
+### El gato no camina
+
+**Síntoma**: el gato aparece quieto en el borde inferior y no se mueve.
+
+**Causa**: la preferencia del sistema o navegador `prefers-reduced-motion: reduce` está activa; el CSS desactiva las animaciones y lo deja fijo a la izquierda, pero sigue siendo interactivo.
+
+**Solución**:
+1. Es comportamiento esperado de accesibilidad.
+2. Para verlo caminar, desactivar «reducir movimiento» en el sistema o probar en una ventana que no tenga `prefers-reduced-motion`.
+3. Tocar al gato igualmente debe mostrar la burbuja y reproducir el maullido.
+
+**Verificación**: con movimiento reducido desactivado, el gato recorre el borde inferior en un ciclo de 48 s.
+
+**Referencias**: `src/html.ts` (`@media(prefers-reduced-motion:reduce)`), `src/cat-front.ts`.
+
+### El servidor local responde 403 o 405
+
+**Síntoma**: `--serve` devuelve 403 `Forbidden` o 405 `Method Not Allowed`.
+
+**Causa**: el servidor solo acepta `GET`/`HEAD` y valida que la cabecera `Host` sea `127.0.0.1`, `localhost` o `[::1]` (con puerto opcional). Un `Host` externo recibe 403 y cualquier otro método recibe 405.
+
+**Solución**:
+1. Abrir `http://127.0.0.1:<puerto>` o `http://localhost:<puerto>`; no usar un dominio ni un proxy que reescriba `Host`.
+2. Usar GET/HEAD; no hay endpoints de escritura.
+
+**Verificación**: `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8765/` devuelve 200 y `curl -X POST ...` devuelve 405.
+
+**Referencias**: `src/server.ts` (`serveHtml`), `src/html.ts` (`CSP`).
+
 ## Referencias
 
 - [`src/cli.ts`](../../src/cli.ts)

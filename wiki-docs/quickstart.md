@@ -59,7 +59,7 @@ miau-local-year ~/repos
 ## 4. Funcionalidades destacadas
 
 - [Métricas y premios por año](features/metricas-por-ano.md): parsing de `git log --numstat`, estadísticas, rachas y diez premios.
-- [Informe web autocontenido](features/informe-web.md): HTML sin recursos externos, escritura atómica y servidor `127.0.0.1`.
+- [Informe web autocontenido](features/informe-web.md): HTML sin recursos externos, accesibilidad, gato interactivo con sonido, CSP, escritura atómica y servidor `127.0.0.1`.
 - [Salida de terminal](features/salida-terminal.md): colores ANSI condicionados por TTY/`NO_COLOR`, barras y arte ASCII con crédito.
 
 ## 5. CI/CD

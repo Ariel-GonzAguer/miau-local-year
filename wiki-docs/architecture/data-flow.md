@@ -95,7 +95,7 @@ El filtro de año se hace dos veces: `git log` acota el rango con `--since`/`--u
 
 - **Terminal**: `renderText(report, color)` imprime secciones con ANSI si hay TTY y `NO_COLOR` no está definido.
 - **JSON**: `JSON.stringify(report, null, 2)` + salto de línea por stdout.
-- **HTML**: `renderHtml(report)` se escribe de forma atómica con `--html FILE` (temporal `.nombre.tmp-<pid>` + `renameSync`).
+- **HTML**: `renderHtml(report)` arma el documento accesible con CSP, sprite/audio en data URIs y el script inline estático del gato; con `--html FILE` se escribe de forma atómica (temporal `.nombre.tmp-<pid>` + `renameSync`).
 - **Servidor**: `serveHtml(html, port, "127.0.0.1")` responde 200 en `/` y `/index.html`, 404 en el resto.
 
 Si se combinan `--html` y salida normal, primero se escribe el archivo, luego se imprime el resumen/JSON y por último el mensaje `Wrapped guardado en <ruta>`.

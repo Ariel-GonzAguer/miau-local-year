@@ -16,10 +16,10 @@ Meta-documento de la wiki: estructura propuesta, cobertura por dominio y fuentes
 | `_plan.md` | Este documento (meta). | exploración propia |
 | `quickstart.md` | Mapa de la wiki + inicio rápido + stack + features + próximos pasos. | `README.md`, `AGENTS.md`, `package.json`, `tsconfig.json` |
 | `.last-update.json` | Metadatos de generación (gitHead real). | `git rev-parse HEAD` |
-| `architecture/overview.md` | Capas del CLI, módulos, límites, decisiones de diseño. | `src/cli.ts`, `src/git.ts`, `src/wrapped.ts`, `src/text.ts`, `src/html.ts`, `src/server.ts`, `src/types.ts` |
+| `architecture/overview.md` | Capas del CLI, módulos, límites, decisiones de diseño. | `src/cli.ts`, `src/git.ts`, `src/wrapped.ts`, `src/text.ts`, `src/html.ts`, `src/cat-front.ts`, `src/cat-sound.ts`, `src/cat-sprite.ts`, `src/server.ts`, `src/types.ts` |
 | `architecture/data-flow.md` | Flujo desde argumentos hasta reporte y salidas; modelo `WrappedReport`. | `src/cli.ts`, `src/git.ts`, `src/wrapped.ts`, `src/types.ts` |
 | `features/metricas-por-ano.md` | Extracción desde `git log --numstat`, filtro de año, rankings, rachas y premios. | `src/git.ts`, `src/wrapped.ts`, `src/types.ts` |
-| `features/informe-web.md` | Render HTML autocontenido, animación CSS del gato, escritura atómica y servidor loopback. | `src/html.ts`, `src/cat-sprite.ts`, `src/server.ts`, `src/cli.ts` |
+| `features/informe-web.md` | Render HTML autocontenido, accesibilidad, gato interactivo con sonido, escritura atómica y servidor loopback. | `src/html.ts`, `src/cat-front.ts`, `src/cat-sound.ts`, `src/cat-sprite.ts`, `src/server.ts`, `src/cli.ts` |
 | `features/salida-terminal.md` | Render ANSI, gato ASCII, barras y reglas de color. | `src/text.ts`, `src/cli.ts` |
 | `security/implementation.md` | Solo lectura, invocación segura de git, escapado HTML, loopback y escritura atómica. | `src/git.ts`, `src/html.ts`, `src/server.ts`, `src/cli.ts` |
 | `deployment/platform.md` | Distribución del paquete, build, instalación y metadatos del repo. | `package.json`, `tsconfig.json`, `pnpm-workspace.yaml`, `README.md`, `LICENSE` |

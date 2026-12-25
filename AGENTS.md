@@ -32,7 +32,9 @@ Guía para agentes de IA que trabajen en este repositorio. Un humano puede pedir
 | `src/wrapped.ts` | `summarize`, `longestStreak`, `awards`, `buildWrapped`, `fmt`, `dayKey`, `hourOf`, mapeo `EXT_LANG`, regex de tipos de commit |
 | `src/types.ts` | Contratos `CommitRecord`, `WrappedReport`, `RepoSummary`, `Award`, rankings y resúmenes |
 | `src/text.ts` | `CAT_ART`, `paint`, `renderText` (ANSI condicionado por TTY/`NO_COLOR`) |
-| `src/html.ts` | `esc`, `HTML_STYLE`, `renderHtml` y markup/CSS del gato animado |
+| `src/html.ts` | `esc`, `CSP`, `HTML_STYLE`, `renderHtml`, accesibilidad y markup del gato interactivo |
+| `src/cat-front.ts` | `CAT_FRONT_SVG` (pose frontal del gato) y `CAT_SCRIPT` (interacción de click, burbuja y audio) |
+| `src/cat-sound.ts` | `MEOW_SOUND` como data URI del `miau.ogg` de MichiCoins (CC BY-SA 3.0) |
 | `src/cat-sprite.ts` | Sprite WebP en base64 con los 4 frames del gato (orden A, C, B, D) |
 | `src/server.ts` | `serveHtml` con `node:http`, solo `127.0.0.1` |
 | `test/miau-local-year.test.ts` | Suite `node:test`, fixture Git temporal y test del binario `dist/cli.js` |
@@ -46,9 +48,10 @@ Guía para agentes de IA que trabajen en este repositorio. Un humano puede pedir
 - **No agregar dependencias de runtime.** Ante una necesidad nueva, resolver con módulos nativos de Node o pedir autorización.
 - **Solo lectura sobre Git.** Ejecutar únicamente `git log` mediante `runGit`; nunca `checkout`, `fetch`, `push`, `config` ni escritura de repos.
 - **Sin red saliente.** No introducir `fetch` ni clientes HTTP hacia afuera. `--serve` debe quedar en `127.0.0.1`; no agregar opción CLI de host público.
-- **HTML autocontenido.** Sin CDN, fuentes remotas, imágenes externas ni JavaScript de terceros. El gato debe seguir siendo CSS puro con sprite embebido.
-- **Escapado obligatorio.** Todo valor dinámico que entre al HTML debe pasar por `esc()` (nombres de repo, autores, subjects, rutas, lenguajes).
-- **Atribución intacta.** Mantener el enlace a https://gatorojolab.com en README, HTML, terminal, `package.json` y LICENSE, y el crédito del arte ASCII a Hayley Jane Wakenshaw (Flump) en README.
+- **HTML autocontenido.** Sin CDN, fuentes remotas, imágenes externas ni JavaScript de terceros. El único script admitido es el inline estático de `CAT_SCRIPT` para el gato; el gato debe seguir usando sprite y audio embebidos como data URI.
+- **CSP sincronizada.** `CSP` en `src/html.ts` debe mantenerse igual en la meta del HTML y en la cabecera de `src/server.ts`. No ampliar `default-src` ni agregar orígenes externos.
+- **Escapado obligatorio.** Todo valor dinámico que entre al HTML debe pasar por `esc()` (nombres de repo, autores, subjects, rutas, lenguajes). El script del gato no debe interpolar datos del reporte.
+- **Atribución intacta.** Mantener el enlace a https://gatorojolab.com en README, HTML, terminal, `package.json` y LICENSE, el crédito del arte ASCII a Hayley Jane Wakenshaw (Flump) y la atribución del maullido a Dan Crosby / Wikimedia Commons / CC BY-SA 3.0 en README y footer del HTML.
 - **Contrato JSON estable.** Las claves de `WrappedReport` están en `snake_case`; no renombrarlas sin actualizar tests, HTML, terminal y wiki.
 - **Versión sincronizada.** `package.json` (`version`) y `VERSION` en `src/cli.ts` deben coincidir.
 - **Idioma.** Mensajes del CLI, errores, HTML, README y wiki en español. Identificadores de código en inglés/camelCase.
@@ -61,9 +64,9 @@ Guía para agentes de IA que trabajen en este repositorio. Un humano puede pedir
 - Repos sin commits en el año se omiten; si no queda ninguno, error `No hay commits en <año>` con código 2.
 - Repos ordenados por commits descendente y nombre ascendente; empates de rankings por clave ascendente.
 - `--html` escribe el archivo antes de imprimir el resumen y luego muestra `Wrapped guardado en <ruta>`.
-- `--serve` sirve el HTML en memoria; `/` y `/index.html` devuelven 200, el resto 404.
+- `--serve` sirve el HTML en memoria; solo `GET`/`HEAD`; `Host` debe ser loopback; `/` y `/index.html` devuelven 200, el resto 404. Cabeceras: CSP, `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`.
 - Canalizar la salida no debe romper por `EPIPE` (el entrypoint termina con código 0).
-- Gato web: ciclo de 48 s, giro con `scaleX` pasando por 0, paso con 4 frames en 0,64 s (`steps(1, end)`), rebote y sombra en 0,32 s, `aria-hidden`, `pointer-events: none`, se oculta con `prefers-reduced-motion: reduce` y al imprimir.
+- Gato web: botón accesible (`id="cat-button"`); al click o Enter/Espacio se pausa el recorrido, se oculta el sprite caminante, aparece `CAT_FRONT_SVG`, se muestra la burbuja «miau» en `role="status"`/`aria-live="polite"` y suena `MEOW_SOUND` (volumen 0.28). Vuelve a caminar a los 1,9 s. Animación base: ciclo de 48 s, giro con `scaleX` pasando por 0, paso con 4 frames en 0,64 s (`steps(1, end)`), rebote y sombra en 0,32 s. En `prefers-reduced-motion` el gato queda estático pero sigue siendo interactivo; en impresión se oculta.
 
 ## Dónde hacer cada cambio
 
@@ -71,7 +74,8 @@ Guía para agentes de IA que trabajen en este repositorio. Un humano puede pedir
 |---|---|---|
 | Cambiar métricas, rankings, rachas o premios | `src/wrapped.ts` (+ `src/git.ts` si cambia la extracción) | `wiki-docs/features/metricas-por-ano.md`, `wiki-docs/architecture/data-flow.md` |
 | Cambiar salida de terminal o colores | `src/text.ts` (+ `src/cli.ts` si cambian flags) | `wiki-docs/features/salida-terminal.md` |
-| Cambiar HTML, estilos o gato animado | `src/html.ts` (+ `src/cat-sprite.ts`) | `wiki-docs/features/informe-web.md` |
+| Cambiar HTML, estilos, accesibilidad o gato animado | `src/html.ts` (+ `src/cat-front.ts`, `src/cat-sound.ts`, `src/cat-sprite.ts`) | `wiki-docs/features/informe-web.md`, `wiki-docs/security/implementation.md` |
+| Cambiar cabeceras o comportamiento del servidor local | `src/server.ts` (+ `CSP` en `src/html.ts`) | `wiki-docs/security/implementation.md`, `wiki-docs/features/informe-web.md` |
 | Agregar o cambiar flags/validaciones | `src/cli.ts` | `wiki-docs/quickstart.md`, `wiki-docs/development/workflow.md` |
 | Cambiar descubrimiento de repos o parsing de Git | `src/git.ts` | `wiki-docs/features/metricas-por-ano.md`, `wiki-docs/development/testing.md` |
 | Cambiar tests o fixture | `test/miau-local-year.test.ts` | `wiki-docs/development/testing.md` |

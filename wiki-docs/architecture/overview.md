@@ -18,8 +18,10 @@ Inventario completo de fuentes y configuración:
 | `git.ts` | `src/git.ts` | Descubrimiento de repos, invocación segura de `git log` y parsing de `CommitRecord`. |
 | `wrapped.ts` | `src/wrapped.ts` | Rankings, métricas globales/por repo, rachas, premios y `buildWrapped`. |
 | `text.ts` | `src/text.ts` | Render de terminal con ANSI, barras y `CAT_ART`. |
-| `html.ts` | `src/html.ts` | Render de página HTML autocontenida, CSS embebido y animación CSS del gato. |
+| `html.ts` | `src/html.ts` | Render de página HTML autocontenida, accesibilidad, CSP, CSS embebido y markup del gato interactivo. |
 | `cat-sprite.ts` | `src/cat-sprite.ts` | Sprite WebP en base64 con los cuatro frames del gato caminando. |
+| `cat-front.ts` | `src/cat-front.ts` | SVG frontal del gato y script inline estático de interacción (burbuja y audio). |
+| `cat-sound.ts` | `src/cat-sound.ts` | Data URI del maullido `miau.ogg` (CC BY-SA 3.0). |
 | `server.ts` | `src/server.ts` | Servidor `node:http` solo loopback para el HTML generado. |
 | `types.ts` | `src/types.ts` | Interfaces de `CommitRecord`, `WrappedReport`, resúmenes y premios. |
 | `miau-local-year.test.ts` | `test/miau-local-year.test.ts` | Suite de cinco tests con fixture Git temporal. |
@@ -70,6 +72,8 @@ Módulos y responsabilidades:
 - **Contrato JSON en `snake_case`**: las claves del reporte (`commit_types`, `busiest_day`, `top_files`, `longest_streak`) se mantienen estables para consumidores externos.
 - **Idioma**: mensajes de error, salida de terminal, HTML y documentación en español; tipos y nombres de funciones internos en inglés/camelCase.
 - **Solo lectura y sin red**: el CLI no abre conexiones salientes; `--serve` solo abre un listener loopback.
+- **HTML autocontenido con JS mínimo**: el único script es `CAT_SCRIPT`, estático e inline, para el gato interactivo; todo dato del reporte se escapa con `esc()` y la CSP cierra todo origen externo.
+- **Accesibilidad**: landmarks, skip link, jerarquía de encabezados, focus visible, `aria-live` para la burbuja del gato y respeto de `prefers-reduced-motion`.
 - **Salida determinista**: los empates de rankings se resuelven por clave ascendente; commits ordenados por timestamp y luego hash.
 
 ## 5. Problemas comunes
@@ -86,6 +90,9 @@ Módulos y responsabilidades:
 - [`src/wrapped.ts`](../../src/wrapped.ts)
 - [`src/text.ts`](../../src/text.ts)
 - [`src/html.ts`](../../src/html.ts)
+- [`src/cat-front.ts`](../../src/cat-front.ts)
+- [`src/cat-sound.ts`](../../src/cat-sound.ts)
+- [`src/cat-sprite.ts`](../../src/cat-sprite.ts)
 - [`src/server.ts`](../../src/server.ts)
 - [`src/types.ts`](../../src/types.ts)
 - [Flujo de datos](data-flow.md)

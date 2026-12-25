@@ -13,8 +13,8 @@ La suite valida descubrimiento de repos, agregación anual, renders y el binario
 | `discoverRepos escanea hijos y acepta ruta directa` | Descubrimiento de hijos, deduplicado y error de ruta inexistente | `test/miau-local-year.test.ts:92` |
 | `buildWrapped agrega solo commits del año pedido` | Totales, orden de repos, día/racha, top files, lenguajes, tipos y premios | `test/miau-local-year.test.ts:106` |
 | `buildWrapped falla si no hay commits en el año` | Error `No hay commits en 1999` | `test/miau-local-year.test.ts:133` |
-| `renderText y renderHtml escapan y respetan el formato` | Gato, autoría, enlace, ANSI opcional y escape HTML | `test/miau-local-year.test.ts:141` |
-| `CLI exporta JSON, HTML y valida año` | Ejecución de `dist/cli.js` con `--json`, `--html` y año inválido | `test/miau-local-year.test.ts:164` |
+| `renderText y renderHtml escapan y respetan el formato` | Gato ASCII, autoría, enlace, ANSI opcional, escape HTML, gato interactivo, audio embebido, CSP, accesibilidad y ausencia de `src="http"` | `test/miau-local-year.test.ts:141` |
+| `CLI exporta JSON, HTML y valida año` | Ejecución de `dist/cli.js` con `--json`, `--html` y año inválido | `test/miau-local-year.test.ts:188` |
 
 Infraestructura de prueba en el mismo archivo:
 
@@ -49,7 +49,8 @@ El test de CLI depende de que `tsc` haya compilado antes; por eso el script `tes
 ## 5. Limitaciones de cobertura
 
 - El test `CLI exporta JSON, HTML y valida año` asume que `dist/cli.js` existe; el script `pnpm test` se encarga de generarlo.
-- El servidor HTTP de `src/server.ts` no tiene test automatizado; su comportamiento se puede verificar manualmente con `--serve` y `curl`.
+- El servidor HTTP de `src/server.ts` no tiene test automatizado; su comportamiento (200/403/404/405 y cabeceras) se verificó manualmente con `curl`, y la CSP embebida sí está cubierta en el test de HTML.
+- No se testea la reproducción real de audio ni el click del gato en un navegador; se verifica el markup, el script y los data URIs presentes en el HTML.
 - No se testean errores de spawn de Git ni timeouts de `spawnSync`.
 - No hay CI configurado; el gate es manual vía `pnpm test`.
 

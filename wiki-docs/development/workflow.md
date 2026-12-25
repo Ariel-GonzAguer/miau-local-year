@@ -24,8 +24,11 @@ Estructura de fuentes:
 | `src/git.ts` | Descubrimiento de repos y parsing de `git log` |
 | `src/wrapped.ts` | Agregación, rankings, racha y premios |
 | `src/text.ts` | Render de terminal y `CAT_ART` |
-| `src/html.ts` | Plantilla HTML y `HTML_STYLE` |
-| `src/server.ts` | Servidor HTTP loopback |
+| `src/html.ts` | Plantilla HTML, accesibilidad, CSP y `HTML_STYLE` |
+| `src/cat-front.ts` | SVG frontal del gato y `CAT_SCRIPT` (click, burbuja, audio) |
+| `src/cat-sound.ts` | `MEOW_SOUND` como data URI (CC BY-SA 3.0) |
+| `src/cat-sprite.ts` | Sprite del gato caminando en base64 |
+| `src/server.ts` | Servidor HTTP loopback con validación de método/Host y cabeceras |
 | `src/types.ts` | Tipos compartidos del reporte y commits |
 | `test/miau-local-year.test.ts` | Suite de tests |
 | `dist/` | Salida de compilación (ignorada por Git) |
