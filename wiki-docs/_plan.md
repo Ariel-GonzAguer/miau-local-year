@@ -14,7 +14,7 @@ Meta-documento de la wiki: estructura propuesta, cobertura por dominio y fuentes
 | Archivo | Contenido principal | Fuentes |
 |---|---|---|
 | `_plan.md` | Este documento (meta). | exploración propia |
-| `quickstart.md` | Mapa de la wiki + inicio rápido + stack + features + próximos pasos. | `README.md`, `package.json`, `tsconfig.json` |
+| `quickstart.md` | Mapa de la wiki + inicio rápido + stack + features + próximos pasos. | `README.md`, `AGENTS.md`, `package.json`, `tsconfig.json` |
 | `.last-update.json` | Metadatos de generación (gitHead real). | `git rev-parse HEAD` |
 | `architecture/overview.md` | Capas del CLI, módulos, límites, decisiones de diseño. | `src/cli.ts`, `src/git.ts`, `src/wrapped.ts`, `src/text.ts`, `src/html.ts`, `src/server.ts`, `src/types.ts` |
 | `architecture/data-flow.md` | Flujo desde argumentos hasta reporte y salidas; modelo `WrappedReport`. | `src/cli.ts`, `src/git.ts`, `src/wrapped.ts`, `src/types.ts` |

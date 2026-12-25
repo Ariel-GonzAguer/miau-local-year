@@ -72,6 +72,7 @@ El repositorio no tiene workflows de GitHub Actions ni otro pipeline de CI. La v
 2. Ejecutar `pnpm install && pnpm test`.
 3. Probar contra un repo local: `pnpm dev -- ~/tu-repo --year 2026 --no-color`.
 4. Revisar [testing](development/testing.md) y [workflow](development/workflow.md) antes de modificar comportamiento o agregar tests.
+5. Si trabajás con un agente de IA, pedirle que lea [`AGENTS.md`](../AGENTS.md).
 
 ## Referencias
 
