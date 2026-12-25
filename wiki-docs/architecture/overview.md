@@ -18,7 +18,8 @@ Inventario completo de fuentes y configuración:
 | `git.ts` | `src/git.ts` | Descubrimiento de repos, invocación segura de `git log` y parsing de `CommitRecord`. |
 | `wrapped.ts` | `src/wrapped.ts` | Rankings, métricas globales/por repo, rachas, premios y `buildWrapped`. |
 | `text.ts` | `src/text.ts` | Render de terminal con ANSI, barras y `CAT_ART`. |
-| `html.ts` | `src/html.ts` | Render de página HTML autocontenida y CSS embebido. |
+| `html.ts` | `src/html.ts` | Render de página HTML autocontenida, CSS embebido y animación CSS del gato. |
+| `cat-sprite.ts` | `src/cat-sprite.ts` | Sprite WebP en base64 con los cuatro frames del gato caminando. |
 | `server.ts` | `src/server.ts` | Servidor `node:http` solo loopback para el HTML generado. |
 | `types.ts` | `src/types.ts` | Interfaces de `CommitRecord`, `WrappedReport`, resúmenes y premios. |
 | `miau-local-year.test.ts` | `test/miau-local-year.test.ts` | Suite de cinco tests con fixture Git temporal. |

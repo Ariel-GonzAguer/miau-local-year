@@ -156,6 +156,11 @@ test("renderText y renderHtml escapan y respetan el formato", () => {
   assert.ok(page.includes("miau-local-year 2026"));
   assert.ok(page.includes("Gato Rojo Lab"));
   assert.ok(page.includes('href="https://gatorojolab.com"'));
+  assert.ok(page.includes('class="cat-lane"'));
+  assert.ok(page.includes("data:image/webp;base64,"));
+  assert.ok(page.includes("@keyframes cat-gait"));
+  assert.ok(page.includes("@keyframes cat-turn"));
+  assert.ok(page.includes("prefers-reduced-motion"));
   assert.ok(page.includes("alpha"));
   assert.ok(page.includes("&lt;b&gt;hola&lt;/b&gt;"));
   assert.ok(!page.includes("<b>hola</b>"));
