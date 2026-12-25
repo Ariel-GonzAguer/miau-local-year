@@ -437,7 +437,7 @@ def render_text(data: dict, *, color: bool = True) -> str:
     lines: list[str] = []
     rule = "═" * 54
     lines.append(red(rule))
-    lines.append(_paint(f"  GIT WRAPPED {data['year']}", "1;91", color))
+    lines.append(_paint(f"  miau-local-year {data['year']}", "1;91", color))
     lines.append(red(rule))
     totals = data["totals"]
     lines.append(
@@ -591,14 +591,14 @@ def render_html(data: dict) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Git Wrapped {esc(str(data['year']))}</title>
+<title>miau-local-year {esc(str(data['year']))}</title>
 <style>{HTML_STYLE}</style>
 </head>
 <body>
 <main class="wrap">
   <section class="hero">
-    <div class="kicker">Git Wrapped</div>
-    <h1>Git Wrapped {esc(str(data['year']))}</h1>
+    <div class="kicker">miau-local-year</div>
+    <h1>miau-local-year {esc(str(data['year']))}</h1>
     <p>{_fmt(totals['commits'])} commits en {_fmt(totals['repos'])} repos · {_fmt(totals['active_days'])} días activos</p>
   </section>
   <section class="totals">
@@ -618,7 +618,7 @@ def render_html(data: dict) -> str:
     <div class="panel"><h4>Lenguajes</h4><ul>{languages}</ul></div>
     <div class="panel"><h4>Tipos de commit</h4><ul>{commit_types}</ul></div>
   </section>
-  <footer>Generado con <code>git-wrapped</code> · {esc(data['generated_at'])}</footer>
+  <footer>Generado con <code>miau-local-year</code> · {esc(data['generated_at'])}</footer>
 </main>
 </body>
 </html>
@@ -666,7 +666,7 @@ def serve_html(content: str, port: int, host: str = "127.0.0.1") -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="git-wrapped",
+        prog="miau-local-year",
         description="Recap tipo Spotify Wrapped del trabajo Git del año, en terminal y web.",
     )
     parser.add_argument("paths", nargs="*", help="Repos o directorios con repos (por defecto: directorio actual)")
@@ -703,7 +703,7 @@ def main(argv: list[str] | None = None) -> int:
             serve_html(html_content, args.port)
         return 0
     except (OSError, RuntimeError, ValueError) as exc:
-        print(f"git-wrapped: {exc}", file=sys.stderr)
+        print(f"miau-local-year: {exc}", file=sys.stderr)
         return 2
 
 

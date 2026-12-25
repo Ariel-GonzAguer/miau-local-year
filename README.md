@@ -1,4 +1,4 @@
-# Git Wrapped
+# miau-local-year
 
 Recap tipo Spotify Wrapped de tu trabajo Git del año: commits, líneas, autores, días pico, rachas, archivos mimados, lenguajes y premios. Funciona en la terminal, como HTML autocontenido o como JSON.
 
@@ -7,18 +7,18 @@ Sin dependencias externas, solo Python 3.10+ y `git`. No hace llamadas de red: l
 ## Uso rápido
 
 ```bash
-python git_wrapped.py ~/repos
+python miau_local_year.py ~/repos
 ```
 
 Acepta repos individuales o directorios que contengan repos como hijos directos. Si no pasás rutas, escanea el directorio actual y sus subdirectorios inmediatos.
 
 ```bash
-python git_wrapped.py                        # año actual, desde el directorio actual
-python git_wrapped.py ~/proyectos ~/otro-repo --year 2026
-python git_wrapped.py . --json               # informe completo como JSON
-python git_wrapped.py . --html wrapped.html  # página HTML autocontenida
-python git_wrapped.py . --serve --port 8765  # http://127.0.0.1:8765
-python git_wrapped.py . --no-color           # terminal sin ANSI
+python miau_local_year.py                        # año actual, desde el directorio actual
+python miau_local_year.py ~/proyectos ~/otro-repo --year 2026
+python miau_local_year.py . --json               # informe completo como JSON
+python miau_local_year.py . --html wrapped.html  # página HTML autocontenida
+python miau_local_year.py . --serve --port 8765  # http://127.0.0.1:8765
+python miau_local_year.py . --no-color           # terminal sin ANSI
 ```
 
 En terminal usa colores automáticamente si la salida es una TTY; respeta `NO_COLOR`.
@@ -31,13 +31,13 @@ Con `pipx` o `pip` desde un clon del repo:
 pipx install .
 # o
 pip install .
-git-wrapped ~/repos
+miau-local-year ~/repos
 ```
 
 También podés ejecutarlo directo, sin instalar nada:
 
 ```bash
-./git_wrapped.py ~/repos
+./miau_local_year.py ~/repos
 ```
 
 ## Qué mide

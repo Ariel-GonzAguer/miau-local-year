@@ -7,7 +7,7 @@ import subprocess
 
 import pytest
 
-import git_wrapped
+import miau_local_year
 
 
 def _git(repo: Path, *args: str, date: str | None = None, author: str = "Ada") -> None:
@@ -72,16 +72,16 @@ def repos(tmp_path: Path) -> Path:
 
 
 def test_discover_repos_scans_children_and_direct_path(repos: Path):
-    found = git_wrapped.discover_repos([str(repos)])
+    found = miau_local_year.discover_repos([str(repos)])
     assert [repo.name for repo in found] == ["alpha", "beta"]
-    direct = git_wrapped.discover_repos([str(repos / "alpha"), str(repos / "alpha")])
+    direct = miau_local_year.discover_repos([str(repos / "alpha"), str(repos / "alpha")])
     assert [repo.name for repo in direct] == ["alpha"]
     with pytest.raises(ValueError):
-        git_wrapped.discover_repos([str(repos / "inexistente")])
+        miau_local_year.discover_repos([str(repos / "inexistente")])
 
 
 def test_build_wrapped_aggregates_year_only(repos: Path):
-    data = git_wrapped.build_wrapped(git_wrapped.discover_repos([str(repos)]), 2026)
+    data = miau_local_year.build_wrapped(miau_local_year.discover_repos([str(repos)]), 2026)
     totals = data["totals"]
     assert totals["repos"] == 2
     assert totals["commits"] == 4
@@ -107,34 +107,34 @@ def test_build_wrapped_aggregates_year_only(repos: Path):
 
 def test_build_wrapped_empty_year_raises(repos: Path):
     with pytest.raises(ValueError):
-        git_wrapped.build_wrapped(git_wrapped.discover_repos([str(repos)]), 1999)
+        miau_local_year.build_wrapped(miau_local_year.discover_repos([str(repos)]), 1999)
 
 
 def test_renders_text_and_html(repos: Path):
-    data = git_wrapped.build_wrapped(git_wrapped.discover_repos([str(repos)]), 2026)
-    plain = git_wrapped.render_text(data, color=False)
+    data = miau_local_year.build_wrapped(miau_local_year.discover_repos([str(repos)]), 2026)
+    plain = miau_local_year.render_text(data, color=False)
     assert "\x1b[" not in plain
-    assert "GIT WRAPPED 2026" in plain
+    assert "miau-local-year 2026" in plain
     assert "alpha" in plain
     assert "Repo estrella" in plain
-    colored = git_wrapped.render_text(data, color=True)
+    colored = miau_local_year.render_text(data, color=True)
     assert "\x1b[" in colored
-    page = git_wrapped.render_html(data)
+    page = miau_local_year.render_html(data)
     assert page.startswith("<!DOCTYPE html>")
-    assert "Git Wrapped 2026" in page
+    assert "miau-local-year 2026" in page
     assert "alpha" in page
     assert "&lt;b&gt;hola&lt;/b&gt;" in page
     assert "<b>hola</b>" not in page
 
 
 def test_cli_json_and_html(repos: Path, tmp_path: Path, capsys):
-    assert git_wrapped.main([str(repos), "--year", "2026", "--json"]) == 0
+    assert miau_local_year.main([str(repos), "--year", "2026", "--json"]) == 0
     data = json.loads(capsys.readouterr().out)
     assert data["totals"]["commits"] == 4
     output = tmp_path / "wrapped.html"
-    assert git_wrapped.main([str(repos), "--year", "2026", "--html", str(output)]) == 0
+    assert miau_local_year.main([str(repos), "--year", "2026", "--html", str(output)]) == 0
     captured = capsys.readouterr()
     assert "Wrapped guardado en" in captured.out
-    assert "GIT WRAPPED 2026" in captured.out
+    assert "miau-local-year 2026" in captured.out
     assert output.read_text(encoding="utf-8").startswith("<!DOCTYPE html>")
-    assert git_wrapped.main([str(repos), "--year", "1999"]) == 2
+    assert miau_local_year.main([str(repos), "--year", "1999"]) == 2
