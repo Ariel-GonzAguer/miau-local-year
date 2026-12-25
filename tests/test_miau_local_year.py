@@ -115,6 +115,8 @@ def test_renders_text_and_html(repos: Path):
     plain = miau_local_year.render_text(data, color=False)
     assert "\x1b[" not in plain
     assert "miau-local-year 2026" in plain
+    assert "Gato Rojo Lab" in plain
+    assert "https://gatorojolab.com" in plain
     assert "_,---._" in plain
     assert "hjw" in plain
     assert "alpha" in plain
@@ -124,6 +126,8 @@ def test_renders_text_and_html(repos: Path):
     page = miau_local_year.render_html(data)
     assert page.startswith("<!DOCTYPE html>")
     assert "miau-local-year 2026" in page
+    assert "Gato Rojo Lab" in page
+    assert 'href="https://gatorojolab.com"' in page
     assert "alpha" in page
     assert "&lt;b&gt;hola&lt;/b&gt;" in page
     assert "<b>hola</b>" not in page

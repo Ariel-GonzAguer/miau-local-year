@@ -1,5 +1,7 @@
 # miau-local-year
 
+Creado por [Gato Rojo Lab](https://gatorojolab.com).
+
 Recap tipo Spotify Wrapped de tu trabajo Git del año: commits, líneas, autores, días pico, rachas, archivos mimados, lenguajes y premios. Funciona en la terminal, como HTML autocontenido o como JSON.
 
 Sin dependencias externas, solo Python 3.10+ y `git`. No hace llamadas de red: lee únicamente el historial local de los repos que le indiques.

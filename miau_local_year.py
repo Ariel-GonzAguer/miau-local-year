@@ -451,6 +451,7 @@ def render_text(data: dict, *, color: bool = True) -> str:
     lines.append(red(CAT_ART))
     lines.append(red(rule))
     lines.append(_paint(f"  miau-local-year {data['year']}", "1;91", color))
+    lines.append(dim("  Creado por Gato Rojo Lab · https://gatorojolab.com"))
     lines.append(red(rule))
     totals = data["totals"]
     lines.append(
@@ -509,6 +510,10 @@ body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Robot
 .kicker{text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--accent);font-weight:700}
 h1{margin:6px 0 4px;font-size:clamp(44px,10vw,92px);line-height:.95;letter-spacing:-.04em;background:linear-gradient(120deg,#fff 20%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--muted);margin:6px 0 0}
+.hero .by{margin-top:10px;font-size:13px;letter-spacing:.04em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+footer a{color:var(--accent)}
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
 .total{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .total b{display:block;font-size:26px;letter-spacing:-.02em}
@@ -604,6 +609,8 @@ def render_html(data: dict) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Gato Rojo Lab">
+<link rel="author" href="https://gatorojolab.com">
 <title>miau-local-year {esc(str(data['year']))}</title>
 <style>{HTML_STYLE}</style>
 </head>
@@ -613,6 +620,7 @@ def render_html(data: dict) -> str:
     <div class="kicker">miau-local-year</div>
     <h1>miau-local-year {esc(str(data['year']))}</h1>
     <p>{_fmt(totals['commits'])} commits en {_fmt(totals['repos'])} repos · {_fmt(totals['active_days'])} días activos</p>
+    <p class="by">Creado por <a href="https://gatorojolab.com">Gato Rojo Lab</a></p>
   </section>
   <section class="totals">
     <div class="total"><b>{_fmt(totals['commits'])}</b><span>Commits</span></div>
@@ -631,7 +639,7 @@ def render_html(data: dict) -> str:
     <div class="panel"><h4>Lenguajes</h4><ul>{languages}</ul></div>
     <div class="panel"><h4>Tipos de commit</h4><ul>{commit_types}</ul></div>
   </section>
-  <footer>Generado con <code>miau-local-year</code> · {esc(data['generated_at'])}</footer>
+  <footer>Creado por <a href="https://gatorojolab.com">Gato Rojo Lab</a> · Generado con <code>miau-local-year</code> · {esc(data['generated_at'])}</footer>
 </main>
 </body>
 </html>

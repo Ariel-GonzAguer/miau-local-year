@@ -7,9 +7,14 @@ name = "miau-local-year"
 version = "0.1.0"
 description = "Recap tipo Spotify Wrapped de tu trabajo Git del año, en terminal y web"
 readme = "README.md"
+authors = [{ name = "Gato Rojo Lab" }]
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = []
+
+[project.urls]
+Homepage = "https://gatorojolab.com"
+Repository = "https://github.com/Ariel-GonzAguer/miau-local-year"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
