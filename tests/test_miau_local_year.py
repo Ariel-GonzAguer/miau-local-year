@@ -115,6 +115,8 @@ def test_renders_text_and_html(repos: Path):
     plain = miau_local_year.render_text(data, color=False)
     assert "\x1b[" not in plain
     assert "miau-local-year 2026" in plain
+    assert "_,---._" in plain
+    assert "hjw" in plain
     assert "alpha" in plain
     assert "Repo estrella" in plain
     colored = miau_local_year.render_text(data, color=True)

@@ -18,6 +18,18 @@ __version__ = "0.1.0"
 
 RECORD_SEP = "\x1e"
 FIELD_SEP = "\x1f"
+CAT_ART = """\
+,-.       _,---._ __  / \\
+ /  )    .-'       `./ /   \\
+(  (   ,'            `/    /|
+ \\  `-"             \\'\\   / |
+  `.              ,  \\ \\ /  |
+   /`.          ,'-`----Y   |
+  (            ;        |   '
+  |  ,-.    ,-'         |  /
+  |  | (   |        hjw | /
+  )  |  \\  `.___________|/
+  `--'   `--'""".lstrip("\n")
 TYPE_RE = re.compile(r"^([A-Za-z]+)(?:\([^)]*\))?!?:\s")
 EXT_LANG = {
     "py": "Python",
@@ -436,6 +448,7 @@ def render_text(data: dict, *, color: bool = True) -> str:
 
     lines: list[str] = []
     rule = "═" * 54
+    lines.append(red(CAT_ART))
     lines.append(red(rule))
     lines.append(_paint(f"  miau-local-year {data['year']}", "1;91", color))
     lines.append(red(rule))

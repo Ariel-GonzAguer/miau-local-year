@@ -77,6 +77,24 @@ python -m venv .venv
 
 Los tests crean repos temporales con `git init` y fechas fijas; no dependen de tu historial.
 
+## Créditos
+
+El gato ASCII de la terminal es obra de [Hayley Jane Wakenshaw (Flump)](https://www.asciiart.eu/art/8c5113000921d06a), de ASCII Art Archive:
+
+```text
+,-.       _,---._ __  / \
+ /  )    .-'       `./ /   \
+(  (   ,'            `/    /|
+ \  `-"             \'\   / |
+  `.              ,  \ \ /  |
+   /`.          ,'-`----Y   |
+  (            ;        |   '
+  |  ,-.    ,-'         |  /
+  |  | (   |        hjw | /
+  )  |  \  `.___________|/
+  `--'   `--'
+```
+
 ## Licencia
 
 MIT. Ver [LICENSE](LICENSE).
