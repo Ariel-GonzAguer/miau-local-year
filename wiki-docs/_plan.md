@@ -44,5 +44,5 @@ Meta-documento de la wiki: estructura propuesta, cobertura por dominio y fuentes
 - Diagramas ASCII en arquitectura, flujo de datos y cada feature.
 - Tablas para inventarios completos, indicando si son completos.
 - Sección `Referencias` al final de cada documento con links relativos a fuentes reales.
-- Sin secciones vacías, placeholders ni TODOs.
+- Sin secciones vacías, placeholders ni texto de relleno.
 - Verificación final de links relativos y de cobertura de todos los documentos creados.
