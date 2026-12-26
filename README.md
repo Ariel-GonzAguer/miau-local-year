@@ -12,18 +12,18 @@ Sin dependencias de runtime: solo Node.js 20+, TypeScript en desarrollo y `git`.
 git clone https://github.com/Ariel-GonzAguer/miau-local-year.git
 cd miau-local-year
 pnpm install
-pnpm dev -- ~/repos
+pnpm dev ~/repos
 ```
 
 Acepta repos individuales o directorios que contengan repos como hijos directos. Si no pasás rutas, escanea el directorio actual y sus subdirectorios inmediatos.
 
 ```bash
-pnpm dev --                                   # año actual, desde el directorio actual
-pnpm dev -- ~/proyectos ~/otro-repo --year 2026
-pnpm dev -- . --json                          # informe completo como JSON
-pnpm dev -- . --html wrapped.html             # página HTML autocontenida
-pnpm dev -- . --serve --port 8765             # http://127.0.0.1:8765
-pnpm dev -- . --no-color                      # terminal sin ANSI
+pnpm dev                                   # año actual, desde el directorio actual
+pnpm dev ~/proyectos ~/otro-repo --year 2026
+pnpm dev . --json                          # informe completo como JSON
+pnpm dev . --html wrapped.html             # página HTML autocontenida
+pnpm dev . --serve --port 8765             # http://127.0.0.1:8765
+pnpm dev . --no-color                      # terminal sin ANSI
 ```
 
 En terminal usa colores automáticamente si la salida es una TTY; respeta `NO_COLOR`.

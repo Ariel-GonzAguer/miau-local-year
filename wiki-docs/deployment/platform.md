@@ -57,7 +57,7 @@ Requisitos: Node.js >= 20 (por `engines`), pnpm 12.23.0 (por `packageManager`) y
 |---|---|
 | Instalar dependencias | `pnpm install` |
 | Compilar | `pnpm build` |
-| Ejecutar en desarrollo | `pnpm dev -- ~/repos` |
+| Ejecutar en desarrollo | `pnpm dev ~/repos` |
 | Ejecutar compilado | `node dist/cli.js ~/repos` |
 | Ejecutar vía script | `pnpm start -- ~/repos` |
 | Enlazar comando global | `pnpm link --global` |
