@@ -4,14 +4,14 @@ Comandos, scripts y convenciones para trabajar en `miau-local-year` con pnpm y T
 
 ## 1. Resumen
 
-El desarrollo es local y sin CI. Se edita `src/`, se corre `pnpm test` (que compila y ejecuta la suite) y se prueba el CLI con `pnpm dev -- <args>` o `node dist/cli.js <args>`. El proyecto usa pnpm 12.23.0 declarado en `packageManager`, Node.js >= 20 y ESM estricto.
+El desarrollo es local y sin CI. Se edita `src/`, se corre `pnpm test` (que compila y ejecuta la suite) y se prueba el CLI con `pnpm dev <args>` o `node dist/cli.js <args>`. El proyecto usa pnpm 12.23.0 declarado en `packageManager`, Node.js >= 20 y ESM estricto.
 
 ## 2. Componentes / Archivos
 
 | Script (`package.json`) | Comando exacto | Cuándo ejecutarlo |
 |---|---|---|
 | `build` | `tsc -p tsconfig.json` | Generar `dist/` para ejecutar compilado |
-| `dev` | `tsx src/cli.ts` | Ejecutar sin compilar; pasar args con `--` |
+| `dev` | `tsx src/cli.ts` | Ejecutar sin compilar; pasar los args sin `--` |
 | `prepare` | `tsc -p tsconfig.json` | Automático en `pnpm install` y en instalación desde Git |
 | `start` | `node dist/cli.js` | Ejecutar el build ya generado |
 | `test` | `tsc -p tsconfig.json && tsx --test test/*.test.ts` | Gate local antes de commitear |
@@ -38,7 +38,7 @@ Estructura de fuentes:
 ```
 editar src/*.ts
    │
-   ├─▶ pnpm dev -- <args>     (prueba rápida con tsx)
+   ├─▶ pnpm dev <args>        (prueba rápida con tsx)
    ├─▶ pnpm test              (tsc + node:test)
    └─▶ pnpm build ──▶ node dist/cli.js
                          │
@@ -62,7 +62,7 @@ editar src/*.ts
 
 ```bash
 pnpm install
-pnpm dev -- ~/repos --year 2026 --no-color
+pnpm dev ~/repos --year 2026 --no-color
 pnpm test
 pnpm build
 node dist/cli.js ~/repos --html /tmp/wrapped.html
@@ -71,7 +71,7 @@ git diff --check
 
 ## 6. Problemas comunes
 
-- **`pnpm dev -- <args>` no pasa opciones**: recordar el `--` antes de los argumentos del CLI.
+- **`Ruta inexistente: --flag`**: pnpm reenvía el separador `--` al CLI, que lo toma como la marca POSIX de fin de opciones y convierte todos los flags que siguen en rutas. Invocar como `pnpm dev <args>`, sin `--` entre el script y los argumentos.
 - **Tests de CLI con `dist/` viejo**: `pnpm test` recompila antes de ejecutar; no correr `tsx --test` directo si se editó `src/`.
 - **`ERR_PNPM_IGNORED_BUILDS`**: revisar `allowBuilds` en `pnpm-workspace.yaml` (ver [troubleshooting](../deployment/troubleshooting.md)).
 

@@ -26,7 +26,7 @@ Requisitos: Node.js >= 20, pnpm 12 y `git` en el PATH.
 git clone https://github.com/Ariel-GonzAguer/miau-local-year.git
 cd miau-local-year
 pnpm install
-pnpm dev -- ~/repos
+pnpm dev ~/repos
 ```
 
 Alternativa tras compilar:
@@ -70,7 +70,7 @@ El repositorio no tiene workflows de GitHub Actions ni otro pipeline de CI. La v
 
 1. Leer [arquitectura general](architecture/overview.md) y [flujo de datos](architecture/data-flow.md).
 2. Ejecutar `pnpm install && pnpm test`.
-3. Probar contra un repo local: `pnpm dev -- ~/tu-repo --year 2026 --no-color`.
+3. Probar contra un repo local: `pnpm dev ~/tu-repo --year 2026 --no-color`.
 4. Revisar [testing](development/testing.md) y [workflow](development/workflow.md) antes de modificar comportamiento o agregar tests.
 5. Si trabajás con un agente de IA, pedirle que lea [`AGENTS.md`](../AGENTS.md).
 

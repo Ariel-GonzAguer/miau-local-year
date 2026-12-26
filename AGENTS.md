@@ -14,7 +14,7 @@ Guía para agentes de IA que trabajen en este repositorio. Un humano puede pedir
 | Objetivo | Comando |
 |---|---|
 | Instalar dependencias | `pnpm install` |
-| Ejecutar sin compilar | `pnpm dev -- ~/repo --year 2026 --no-color` |
+| Ejecutar sin compilar | `pnpm dev ~/repo --year 2026 --no-color` |
 | Compilar | `pnpm build` |
 | Ejecutar compilado | `node dist/cli.js ~/repo --year 2026` |
 | Tests (gate obligatorio) | `pnpm test` |
