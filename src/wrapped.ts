@@ -1,3 +1,5 @@
+import { basename } from "node:path";
+
 import { pad2 } from "./git.js";
 import type {
   Award,
@@ -295,7 +297,7 @@ export function buildWrapped(
 ): WrappedReport {
   const bundles = repoInputs
     .filter((entry) => entry.commits.length > 0)
-    .map((entry) => ({ path: entry.path, name: entry.path.split("/").pop() ?? entry.path, commits: entry.commits }))
+    .map((entry) => ({ path: entry.path, name: basename(entry.path), commits: entry.commits }))
     .sort((a, b) => b.commits.length - a.commits.length || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   if (bundles.length === 0) {
     throw new Error(`No hay commits en ${year} en los repositorios indicados`);
