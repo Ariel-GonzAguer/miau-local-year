@@ -81,7 +81,7 @@ footer p{margin:4px 0}
 .cat-bubble{position:absolute;left:50%;bottom:82px;padding:5px 12px;border-radius:14px;background:#fffdf7;color:#1b1215;font-weight:800;font-size:13px;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,6px) scale(.85);transition:opacity .18s ease,transform .18s ease;pointer-events:none;white-space:nowrap}
 .cat-bubble::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fffdf7;border-bottom:0}
 .cat-lane.is-greeting{animation-play-state:paused}
-.cat-lane.is-greeting .cat-walk{display:none}
+.cat-lane.is-greeting .cat-walk{visibility:hidden;animation-play-state:paused}
 .cat-lane.is-greeting .cat-front{display:block}
 .cat-lane.is-greeting .cat-front svg{animation:cat-greet .55s cubic-bezier(.2,.8,.3,1.2)}
 .cat-lane.is-greeting .cat-front .cat-tail{animation:cat-tail-sway .5s ease-in-out infinite alternate}

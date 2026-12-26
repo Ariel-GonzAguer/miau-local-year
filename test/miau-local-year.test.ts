@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -92,12 +92,12 @@ function reportFor(): WrappedReport {
 test("discoverRepos escanea hijos y acepta ruta directa", () => {
   const found = discoverRepos([root]);
   assert.deepEqual(
-    found.map((repo) => repo.split("/").pop()),
+    found.map((repo) => basename(repo)),
     ["alpha", "beta"],
   );
   const direct = discoverRepos([join(root, "alpha"), join(root, "alpha")]);
   assert.deepEqual(
-    direct.map((repo) => repo.split("/").pop()),
+    direct.map((repo) => basename(repo)),
     ["alpha"],
   );
   assert.throws(() => discoverRepos([join(root, "inexistente")]), /Ruta inexistente/);
@@ -204,4 +204,16 @@ test("CLI exporta JSON, HTML y valida año", () => {
   assert.ok(readFileSync(output, "utf-8").startsWith("<!DOCTYPE html>"));
   const badYear = spawnSync(process.execPath, [cli, root, "--year", "1999"], { encoding: "utf8" });
   assert.equal(badYear.status, 2);
+});
+
+test("decodifica rutas entrecomilladas por git con acentos", () => {
+  const repo = initRepo(join(workspace, "acentos"));
+  runGit(repo, ["config", "core.quotePath", "true"]);
+  commitFiles(repo, { "análisis/ALCANCE.md": "linea1\nlinea2\nlinea3\n" }, "docs: alcance", "2026-04-01T10:00:00+0000");
+  const commits = collectCommits(repo, 2026);
+  const data = buildWrapped([{ path: repo, commits }], 2026);
+  const languages = Object.fromEntries(data.languages.map((item) => [item.name, item.lines]));
+  assert.equal(commits[0]?.files[0], "análisis/ALCANCE.md");
+  assert.equal(languages.Markdown, 3);
+  assert.equal(languages["MD\""], undefined);
 });

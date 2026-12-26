@@ -71,6 +71,46 @@ export function discoverRepos(paths: string[]): string[] {
   return repos;
 }
 
+/**
+ * Decodifica una ruta entrecomillada por git en la salida de `--numstat`.
+ * git escapa comillas, barras invertidas y bytes no ASCII con notación octal.
+ * @param raw Ruta tal como aparece en la salida de git.
+ * @returns La ruta legible, o la ruta original si no estaba entrecomillada.
+ * @example
+ * unquoteGitPath('"an\\303\\241lisis/ALCANCE.md"') // 'análisis/ALCANCE.md'
+ * unquoteGitPath('src/index.ts') // 'src/index.ts'
+ */
+function unquoteGitPath(raw: string): string {
+  if (raw.length < 2 || !raw.startsWith('"') || !raw.endsWith('"')) return raw;
+  const body = raw.slice(1, -1);
+  const bytes: number[] = [];
+  for (let index = 0; index < body.length; index += 1) {
+    const char = body[index];
+    if (char !== "\\") {
+      bytes.push(...Buffer.from(char, "utf8"));
+      continue;
+    }
+    const next = body[index + 1];
+    if (next === undefined) {
+      bytes.push(92);
+      continue;
+    }
+    index += 1;
+    if (next >= "0" && next <= "7") {
+      let octal = next;
+      while (octal.length < 3 && body[index + 1] >= "0" && body[index + 1] <= "7") {
+        index += 1;
+        octal += body[index];
+      }
+      bytes.push(Number.parseInt(octal, 8) & 0xff);
+      continue;
+    }
+    const escapes: Record<string, number> = { a: 7, b: 8, f: 12, n: 10, r: 13, t: 9, v: 11, '"': 34, "\\": 92 };
+    bytes.push(escapes[next] ?? next.charCodeAt(0));
+  }
+  return Buffer.from(bytes).toString("utf8");
+}
+
 function parseLog(output: string, repoName: string, year: number): CommitRecord[] {
   const commits: CommitRecord[] = [];
   for (const chunk of output.split(RECORD_SEP)) {
@@ -94,7 +134,7 @@ function parseLog(output: string, repoName: string, year: number): CommitRecord[
       if (parts.length < 3) continue;
       const added = parts[0];
       const deleted = parts[1];
-      const path = parts[2];
+      const path = unquoteGitPath(parts[2]);
       const binary = added === "-" || deleted === "-";
       const addN = binary ? 0 : Number.parseInt(added, 10) || 0;
       const delN = binary ? 0 : Number.parseInt(deleted, 10) || 0;
